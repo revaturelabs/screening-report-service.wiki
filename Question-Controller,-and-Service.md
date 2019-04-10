@@ -8,7 +8,7 @@ Now the purpose of each of the methods in the Question service are self explanat
 
 **public void postQuestion(@RequestBody String s)** - In the QuestionController
 What is important about this method is that we use @RequestBody String instead of @RequestBody Question. The reasons for this is because it isn't possible to send a Question object from the front end without the bucket field being null (which we need to not be null). Using an Object Mapper we can pull the data we need from a JSON string. This also allows us to pass and integer for a bucket, which we can then use the Bucket Service to get the actual bucket object that we can then add to our question before saving it in the database.
-![](https://ibb.co/4NHrM5X)
+<a href="https://ibb.co/4NHrM5X"><img src="https://i.ibb.co/9Y752C1/Object-Mapper.png" alt="Object-Mapper" border="0"></a>
 
 **public void Question[] getQuestions()** - In the QuestionService
 If we look at the structure of our objects, specifically Question and Bucket, we can see that we have recursive objects going on. A Question has a Bucket field that it eagerly loads, and a Bucket has a List of Questions that it eagerly loads also. That is why we create a separate array of Questions, instead of just converting the List of objects we get from the database into an array, and then returning that.
