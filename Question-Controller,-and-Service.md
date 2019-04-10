@@ -13,4 +13,4 @@ What is important about this method is that we use @RequestBody String instead o
 **public void Question[] getQuestions()** - In the QuestionService
 If we look at the structure of our objects, specifically Question and Bucket, we can see that we have recursive objects going on. A Question has a Bucket field that it eagerly loads, and a Bucket has a List of Questions that it eagerly loads also. That is why we create a separate array of Questions, instead of just converting the List of objects we get from the database into an array, and then returning that.
 In this method we create a separate array of the same size, iterate through it assigning needed values, and then return that. If we try to change the data of the array we converted (such as setting a Questions bucket field to null) instead of assigning it to a new array, **that data will also change on the database!**
-![](https://ibb.co/bKb7Zwz)
+<a href="https://ibb.co/bKb7Zwz"><img src="https://i.ibb.co/2kZ5QVg/Question-Service.png" alt="Question-Service" border="0" /></a>
